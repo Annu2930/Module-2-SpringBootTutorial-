@@ -2,7 +2,7 @@ package com.codingshuttle.springbootwebtutorial.controllers;
 
 import com.codingshuttle.springbootwebtutorial.dto.EmployeeDto;
 import com.codingshuttle.springbootwebtutorial.entities.EmployeeEntity;
-import com.codingshuttle.springbootwebtutorial.repositories.EmployeeRepository;
+import com.codingshuttle.springbootwebtutorial.services.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,29 +15,29 @@ public class EmployeeController {
 //    public String getMySuperSecretMessage(){
 //        return "Secret Message: asdfal@#$DASD";
 //    }
-   private final EmployeeRepository employeeRepository;
+   private final EmployeeService employeeService;
 
-    public EmployeeController(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
 
     @GetMapping(path = "/{employeeId}")  //http://localhost:8080/employees/100 this is the path to get data from server . if we pass id 1, 100, 10 this get pass as 1, 100, 10
-    public EmployeeEntity getEmployeeById(@PathVariable(name ="employeeId") Long id) {
-      return employeeRepository.findById(id).orElse(null);
+    public EmployeeDto getEmployeeById(@PathVariable(name ="employeeId") Long id) {
+      return employeeService.getEmployeeById(id);
     }
 
 
     @GetMapping
-    public List<EmployeeEntity> getAllEmployees(@RequestParam(required = false, name = "inputAge") Integer age,
+    public List<EmployeeDto> getAllEmployees(@RequestParam(required = false, name = "inputAge") Integer age,
                                                 @RequestParam(required = false) String sortBy ){
-        return employeeRepository.findAll();
+        return employeeService.getAllEmployees();
 
 
     }
 
     @PostMapping
-    public EmployeeEntity  createNewEmployee(@RequestBody EmployeeEntity inputEmployee){
-        return employeeRepository.save(inputEmployee);
+    public EmployeeDto  createNewEmployee(@RequestBody EmployeeDto inputEmployee){
+        return employeeService.createNewEmployee(inputEmployee);
     }
 
     @PutMapping
