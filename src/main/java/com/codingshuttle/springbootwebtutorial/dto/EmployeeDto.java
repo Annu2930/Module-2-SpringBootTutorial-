@@ -1,79 +1,53 @@
 package com.codingshuttle.springbootwebtutorial.dto;
 
+import com.codingshuttle.springbootwebtutorial.annotations.EmployeeRoleValidation;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.*;
+import lombok.*;
+import org.hibernate.sql.ast.tree.expression.OrderedSetAggregateFunctionExpression;
+
 import java.time.LocalDate;
 
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class EmployeeDto {
    private Long id;
-
+   @NotBlank(message = " name of the employee can not blank")
+   @Size(min = 3, max = 10, message = "Number of characters in name should be in the same range: [3,10]")
    private String name;
 
+
+   @Email(message = "email should be a valid email")
    private String email;
 
+   @NotNull(message = "Age of the employee cannot be blank")
+   @Max(value = 80, message = "Age cannot be greater than 80")
+   @Min(value = 18, message = "Age of employee can not be less than 18")
    private Integer age;
 
+
+   @NotBlank(message = "Role of the employee can not be blank")
+   //@Pattern(regexp = "^(ADMIN|USER)$", message = "Role of Employee can be USER or ADMIN")
+   @EmployeeRoleValidation
+   private String role; //admin, user
+
+   @NotNull(message = "Salary of employee should be not null ")
+   @Positive(message = "Salary of employee should be positive")
+   //@PositiveOrZero(message = "Salary of employee should be positive or zero")
+   @Digits(integer = 6, fraction = 2, message = "The Salary can be in the fore xxxxx.y")
+   @DecimalMax(value = "100000.99")
+   @DecimalMin(value = "100.50")
+   private Double Salary;
+
+   @Past(message = "date should be PAST")
    private LocalDate dateOfJoining;
 
-    private Boolean isActive;
+   @AssertTrue(message = "Employee should be active")
+   @JsonProperty("isActive")
+   private Boolean isActive;
 
-    public EmployeeDto() {
 
-    }
-
-    public EmployeeDto(Long id, String name, String email, Integer age, LocalDate dateOfJoining, Boolean isActive    ) {
-
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.age = age;
-        this.dateOfJoining = dateOfJoining;
-        this.isActive = isActive;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Integer getAge() {
-        return age;
-    }
-
-    public void setAge(Integer age) {
-        this.age = age;
-    }
-
-    public LocalDate getDateOfJoining() {
-        return dateOfJoining;
-    }
-
-    public void setDateOfJoining(LocalDate dateOfJoining) {
-        this.dateOfJoining = dateOfJoining;
-    }
-
-    public Boolean getActive() {
-        return isActive;
-    }
-
-    public void setActive(Boolean active) {
-        isActive = active;
-    }
 }
